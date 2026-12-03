@@ -6,7 +6,7 @@ evtest_sources = files(
 
 # Mock libx52io library for end-to-end testing of ev_main.c
 evtest_libx52io_mock = static_library('evtest-libx52io-mock',
-  'libx52io_mock.c',
+  'libx52iomock_test.c',
   include_directories: includes,
   link_with: [lib_libx52io],
 )
