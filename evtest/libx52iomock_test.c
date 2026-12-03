@@ -37,6 +37,7 @@ int libx52io_open(libx52io_context *ctx)
 int libx52io_close(libx52io_context *ctx)
 {
     (void)ctx;
+    raise(SIGINT);
     return LIBX52IO_SUCCESS;
 }
 
@@ -146,8 +147,12 @@ int libx52io_read_timeout(libx52io_context *ctx, libx52io_report *report, int ti
         return LIBX52IO_SUCCESS;
 
     case 2:
-        /* Third read: simulate SIGINT to terminate main's loop */
-        raise(SIGINT);
+        /* Third read - same axis value */
+        report->axis[LIBX52IO_AXIS_X] = 512;
+        return LIBX52IO_SUCCESS;
+
+    case 3:
+        /* Fourth read - timeout */
         return LIBX52IO_ERROR_TIMEOUT;
 
     default:
